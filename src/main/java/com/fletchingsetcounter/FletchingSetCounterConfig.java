@@ -36,10 +36,21 @@ public interface FletchingSetCounterConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "doneMessage",
+		name = "Done message",
+		description = "Text shown when all 10 sets are done. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 2
+	)
+	default String doneMessage()
+	{
+		return Messages.DONE;
+	}
+
+	@ConfigItem(
 		keyName = "showSetsLeft",
 		name = "Show sets left",
 		description = "Show how many more sets you can make with the items in your inventory",
-		position = 2
+		position = 3
 	)
 	default boolean showSetsLeft()
 	{
@@ -50,7 +61,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "showItemName",
 		name = "Show item name",
 		description = "Show what you're making on the bar",
-		position = 3
+		position = 4
 	)
 	default boolean showItemName()
 	{
@@ -62,7 +73,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "hideAfter",
 		name = "Hide after (seconds)",
 		description = "Hide the bar if you don't start another set within this time",
-		position = 4
+		position = 5
 	)
 	default int hideAfter()
 	{
@@ -74,7 +85,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barWidth",
 		name = "Bar width",
 		description = "Width of the bar. Hold Alt and drag the bar to move it",
-		position = 5
+		position = 6
 	)
 	default int barWidth()
 	{
@@ -86,7 +97,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barHeight",
 		name = "Bar height",
 		description = "Height of the bar. The text grows with it",
-		position = 6
+		position = 7
 	)
 	default int barHeight()
 	{
@@ -98,7 +109,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "progressColor",
 		name = "Progress color",
 		description = "Color of the bar while ammo is being made",
-		position = 7
+		position = 8
 	)
 	default Color progressColor()
 	{
@@ -110,10 +121,11 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "readyColor",
 		name = "Ready color",
 		description = "Color of the bar when it's time to make the next set",
-		position = 8
+		position = 9
 	)
 	default Color readyColor()
 	{
 		return new Color(30, 150, 50, 240);
 	}
+
 }
