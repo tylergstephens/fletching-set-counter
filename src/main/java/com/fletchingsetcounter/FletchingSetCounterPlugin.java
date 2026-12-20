@@ -115,7 +115,13 @@ public class FletchingSetCounterPlugin extends Plugin
 		switch (tracker.getState())
 		{
 			case DONE:
-				return name + ": 10/10 done, make 10 more!";
+				String text = Messages.fill(config.doneMessage(), name, tracker.getMade(), tracker.getSetsLeft());
+				if (text.isEmpty())
+				{
+					text = Messages.fill(Messages.DONE, name, tracker.getMade(), tracker.getSetsLeft());
+				}
+				// Notifications show without the bar, so say what they are about
+				return text.contains(name) ? text : name + ": " + text;
 			case OUT_OF_MATERIALS:
 				return name + ": you're out of materials.";
 			default:
