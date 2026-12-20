@@ -53,7 +53,11 @@ class FletchingSetCounterOverlay extends Overlay
 		{
 			case DONE:
 				fill = config.readyColor();
-				text = "10/10 - Make 10 more!";
+				text = Messages.fill(config.doneMessage(), tracker.getItemName(), made, tracker.getSetsLeft());
+				if (text.isEmpty())
+				{
+					text = Messages.fill(Messages.DONE, tracker.getItemName(), made, tracker.getSetsLeft());
+				}
 				prompt = true;
 				break;
 			case STOPPED:
