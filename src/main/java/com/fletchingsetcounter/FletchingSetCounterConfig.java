@@ -5,6 +5,7 @@ import net.runelite.client.config.Alpha;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
+import net.runelite.client.config.ConfigSection;
 import net.runelite.client.config.Notification;
 import net.runelite.client.config.Range;
 
@@ -12,6 +13,15 @@ import net.runelite.client.config.Range;
 public interface FletchingSetCounterConfig extends Config
 {
 	String GROUP = "fletchingsetcounter";
+	String RESET_KEY = "resetMessages";
+	String[] MESSAGE_KEYS = {"progressMessage", "doneMessage", "stoppedMessage", "outMessage"};
+
+	@ConfigSection(
+		name = "Messages",
+		description = "Text shown on the bar and in notifications. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 100
+	)
+	String messagesSection = "messages";
 
 	@ConfigItem(
 		keyName = "notification",
@@ -35,45 +45,12 @@ public interface FletchingSetCounterConfig extends Config
 		return true;
 	}
 
-	@ConfigItem(
-		keyName = "doneMessage",
-		name = "Done message",
-		description = "Text shown when all 10 sets are done. {item} = what you're making, {made} = sets made, {left} = sets left",
-		position = 2
-	)
-	default String doneMessage()
-	{
-		return Messages.DONE;
-	}
-
-	@ConfigItem(
-		keyName = "showSetsLeft",
-		name = "Show sets left",
-		description = "Show how many more sets you can make with the items in your inventory",
-		position = 3
-	)
-	default boolean showSetsLeft()
-	{
-		return true;
-	}
-
-	@ConfigItem(
-		keyName = "showItemName",
-		name = "Show item name",
-		description = "Show what you're making on the bar",
-		position = 4
-	)
-	default boolean showItemName()
-	{
-		return true;
-	}
-
 	@Range(min = 5, max = 600)
 	@ConfigItem(
 		keyName = "hideAfter",
 		name = "Hide after (seconds)",
 		description = "Hide the bar if you don't start another set within this time",
-		position = 5
+		position = 2
 	)
 	default int hideAfter()
 	{
@@ -85,7 +62,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barWidth",
 		name = "Bar width",
 		description = "Width of the bar. Hold Alt and drag the bar to move it",
-		position = 6
+		position = 3
 	)
 	default int barWidth()
 	{
@@ -97,7 +74,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barHeight",
 		name = "Bar height",
 		description = "Height of the bar. The text grows with it",
-		position = 7
+		position = 4
 	)
 	default int barHeight()
 	{
@@ -109,7 +86,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "progressColor",
 		name = "Progress color",
 		description = "Color of the bar while ammo is being made",
-		position = 8
+		position = 5
 	)
 	default Color progressColor()
 	{
@@ -121,11 +98,70 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "readyColor",
 		name = "Ready color",
 		description = "Color of the bar when it's time to make the next set",
-		position = 9
+		position = 6
 	)
 	default Color readyColor()
 	{
 		return new Color(30, 150, 50, 240);
 	}
 
+	@ConfigItem(
+		keyName = "progressMessage",
+		name = "While making",
+		description = "Shown while ammo is being made. Leave empty to show only the bar. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 0,
+		section = messagesSection
+	)
+	default String progressMessage()
+	{
+		return Messages.PROGRESS;
+	}
+
+	@ConfigItem(
+		keyName = "doneMessage",
+		name = "All 10 done",
+		description = "Shown when all 10 sets are done. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 1,
+		section = messagesSection
+	)
+	default String doneMessage()
+	{
+		return Messages.DONE;
+	}
+
+	@ConfigItem(
+		keyName = "stoppedMessage",
+		name = "Stopped early",
+		description = "Shown when you stop before 10 sets. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 2,
+		section = messagesSection
+	)
+	default String stoppedMessage()
+	{
+		return Messages.STOPPED;
+	}
+
+	@ConfigItem(
+		keyName = "outMessage",
+		name = "Out of materials",
+		description = "Shown when you run out of materials. {item} = what you're making, {made} = sets made, {left} = sets left",
+		position = 3,
+		section = messagesSection
+	)
+	default String outMessage()
+	{
+		return Messages.OUT;
+	}
+
+	@ConfigItem(
+		keyName = RESET_KEY,
+		name = "Reset messages",
+		description = "Turn on to put all four messages back to their default text. It turns itself off again",
+		position = 4,
+		section = messagesSection
+	)
+	default boolean resetMessages()
+	{
+		return false;
+	}
 }
