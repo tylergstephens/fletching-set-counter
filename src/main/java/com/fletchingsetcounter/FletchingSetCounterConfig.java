@@ -27,7 +27,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "notification",
 		name = "Notify when it's time",
 		description = "Also send a RuneLite notification (sound, screen flash, etc.) when 10 sets finish or the batch stops early",
-		position = 0
+		position = 1
 	)
 	default Notification notification()
 	{
@@ -38,9 +38,31 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "flashBar",
 		name = "Flash bar when it's time",
 		description = "Flash the bar until you start the next set",
-		position = 1
+		position = 2
 	)
 	default boolean flashBar()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "showItemName",
+		name = "Show item name",
+		description = "Show what you're making on the bar while making ammo",
+		position = 3
+	)
+	default boolean showItemName()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "showSetsLeft",
+		name = "Show sets left",
+		description = "Show how many more sets you can make while making ammo",
+		position = 4
+	)
+	default boolean showSetsLeft()
 	{
 		return true;
 	}
@@ -50,7 +72,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "hideAfter",
 		name = "Hide after (seconds)",
 		description = "Hide the bar if you don't start another set within this time",
-		position = 2
+		position = 5
 	)
 	default int hideAfter()
 	{
@@ -62,7 +84,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barWidth",
 		name = "Bar width",
 		description = "Width of the bar. Hold Alt and drag the bar to move it",
-		position = 3
+		position = 6
 	)
 	default int barWidth()
 	{
@@ -74,7 +96,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "barHeight",
 		name = "Bar height",
 		description = "Height of the bar. The text grows with it",
-		position = 4
+		position = 7
 	)
 	default int barHeight()
 	{
@@ -86,7 +108,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "progressColor",
 		name = "Progress color",
 		description = "Color of the bar while ammo is being made",
-		position = 5
+		position = 8
 	)
 	default Color progressColor()
 	{
@@ -98,7 +120,7 @@ public interface FletchingSetCounterConfig extends Config
 		keyName = "readyColor",
 		name = "Ready color",
 		description = "Color of the bar when it's time to make the next set",
-		position = 6
+		position = 9
 	)
 	default Color readyColor()
 	{
@@ -108,7 +130,7 @@ public interface FletchingSetCounterConfig extends Config
 	@ConfigItem(
 		keyName = "progressMessage",
 		name = "While making",
-		description = "Shown while ammo is being made. Leave empty to show only the bar. {item} = what you're making, {made} = sets made, {left} = sets left",
+		description = "Shown while ammo is being made. Leave empty to show only the bar. The Show item name and Show sets left switches also apply. {item} = what you're making, {made} = sets made, {left} = sets left",
 		position = 0,
 		section = messagesSection
 	)
