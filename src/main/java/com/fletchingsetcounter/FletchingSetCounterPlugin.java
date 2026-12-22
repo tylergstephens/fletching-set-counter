@@ -13,6 +13,7 @@ import net.runelite.api.gameval.InventoryID;
 import net.runelite.client.Notifier;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.ui.overlay.OverlayManager;
@@ -45,6 +46,9 @@ public class FletchingSetCounterPlugin extends Plugin
 	@Inject
 	private Notifier notifier;
 
+	@Inject
+	private ConfigManager configManager;
+
 	private final SetDetector detector = new SetDetector();
 	private final BatchTracker tracker = new BatchTracker();
 
@@ -68,6 +72,21 @@ public class FletchingSetCounterPlugin extends Plugin
 		if (event.getGameState() == GameState.LOGIN_SCREEN || event.getGameState() == GameState.HOPPING)
 		{
 			clear();
+		}
+	}
+
+	@Subscribe
+	public void onConfigChanged(ConfigChanged event)
+	{
+		if (FletchingSetCounterConfig.GROUP.equals(event.getGroup())
+			&& FletchingSetCounterConfig.RESET_KEY.equals(event.getKey())
+			&& "true".equals(event.getNewValue()))
+		{
+			for (String key : FletchingSetCounterConfig.MESSAGE_KEYS)
+			{
+				configManager.unsetConfiguration(FletchingSetCounterConfig.GROUP, key);
+			}
+			configManager.unsetConfiguration(FletchingSetCounterConfig.GROUP, FletchingSetCounterConfig.RESET_KEY);
 		}
 	}
 
@@ -111,22 +130,23 @@ public class FletchingSetCounterPlugin extends Plugin
 
 	private String promptMessage()
 	{
-		String name = tracker.getItemName();
+		String template;
 		switch (tracker.getState())
 		{
 			case DONE:
-				String text = Messages.fill(config.doneMessage(), name, tracker.getMade(), tracker.getSetsLeft());
-				if (text.isEmpty())
-				{
-					text = Messages.fill(Messages.DONE, name, tracker.getMade(), tracker.getSetsLeft());
-				}
-				// Notifications show without the bar, so say what they are about
-				return text.contains(name) ? text : name + ": " + text;
+				template = config.doneMessage();
+				break;
 			case OUT_OF_MATERIALS:
-				return name + ": you're out of materials.";
+				template = config.outMessage();
+				break;
 			default:
-				return name + ": stopped at " + tracker.getMade() + "/10, start again!";
+				template = config.stoppedMessage();
+				break;
 		}
+		String item = tracker.getItemName();
+		String text = Messages.fill(template, item, tracker.getMade(), tracker.getSetsLeft());
+		// Notifications show without the bar, so say what they are about
+		return text.contains(item) ? text : item + ": " + text;
 	}
 
 	BatchTracker getTracker()
