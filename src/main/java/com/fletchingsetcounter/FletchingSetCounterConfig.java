@@ -13,12 +13,10 @@ import net.runelite.client.config.Range;
 public interface FletchingSetCounterConfig extends Config
 {
 	String GROUP = "fletchingsetcounter";
-	String RESET_KEY = "resetMessages";
-	String[] MESSAGE_KEYS = {"progressMessage", "doneMessage", "stoppedMessage", "outMessage"};
 
 	@ConfigSection(
-		name = "Messages",
-		description = "Text shown on the bar and in notifications. {item} = what you're making, {made} = sets made, {left} = sets left",
+		name = "Extra message text",
+		description = "Text added to the end of each built-in message, on the bar and in notifications. {item} = what you're making, {made} = sets made, {left} = sets left",
 		position = 100
 	)
 	String messagesSection = "messages";
@@ -48,7 +46,7 @@ public interface FletchingSetCounterConfig extends Config
 	@ConfigItem(
 		keyName = "showItemName",
 		name = "Show item name",
-		description = "Show what you're making on the bar while making ammo",
+		description = "Show what you're making in front of the progress",
 		position = 3
 	)
 	default boolean showItemName()
@@ -59,7 +57,7 @@ public interface FletchingSetCounterConfig extends Config
 	@ConfigItem(
 		keyName = "showSetsLeft",
 		name = "Show sets left",
-		description = "Show how many more sets you can make while making ammo",
+		description = "Show how many more sets you can make after the progress",
 		position = 4
 	)
 	default boolean showSetsLeft()
@@ -127,63 +125,99 @@ public interface FletchingSetCounterConfig extends Config
 		return new Color(30, 150, 50, 240);
 	}
 
+	@Alpha
 	@ConfigItem(
-		keyName = "progressMessage",
+		keyName = "stoppedColor",
+		name = "Stopped color",
+		description = "Color of the bar when you stop before 10 sets",
+		position = 10
+	)
+	default Color stoppedColor()
+	{
+		return new Color(190, 110, 20, 240);
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "outColor",
+		name = "Out of materials color",
+		description = "Color of the bar when you run out of materials",
+		position = 11
+	)
+	default Color outColor()
+	{
+		return new Color(90, 90, 90, 230);
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "backgroundColor",
+		name = "Background color",
+		description = "Color of the empty part of the bar",
+		position = 12
+	)
+	default Color backgroundColor()
+	{
+		return new Color(20, 20, 20, 190);
+	}
+
+	@Alpha
+	@ConfigItem(
+		keyName = "textColor",
+		name = "Text color",
+		description = "Color of the text on the bar",
+		position = 13
+	)
+	default Color textColor()
+	{
+		return Color.WHITE;
+	}
+
+	@ConfigItem(
+		keyName = "progressExtra",
 		name = "While making",
-		description = "Shown while ammo is being made. Leave empty to show only the bar. The Show item name and Show sets left switches also apply. {item} = what you're making, {made} = sets made, {left} = sets left",
+		description = "Extra text added after the progress text, e.g. Keep going!. You can use {item}, {made} and {left}",
 		position = 0,
 		section = messagesSection
 	)
-	default String progressMessage()
+	default String progressExtra()
 	{
-		return Messages.PROGRESS;
+		return "";
 	}
 
 	@ConfigItem(
-		keyName = "doneMessage",
+		keyName = "doneExtra",
 		name = "All 10 done",
-		description = "Shown when all 10 sets are done. {item} = what you're making, {made} = sets made, {left} = sets left",
+		description = "Extra text added after \"10/10\". You can use {item}, {made} and {left}",
 		position = 1,
 		section = messagesSection
 	)
-	default String doneMessage()
+	default String doneExtra()
 	{
-		return Messages.DONE;
+		return "";
 	}
 
 	@ConfigItem(
-		keyName = "stoppedMessage",
+		keyName = "stoppedExtra",
 		name = "Stopped early",
-		description = "Shown when you stop before 10 sets. {item} = what you're making, {made} = sets made, {left} = sets left",
+		description = "Extra text added after \"Stopped at 6/10\". You can use {item}, {made} and {left}",
 		position = 2,
 		section = messagesSection
 	)
-	default String stoppedMessage()
+	default String stoppedExtra()
 	{
-		return Messages.STOPPED;
+		return "";
 	}
 
 	@ConfigItem(
-		keyName = "outMessage",
+		keyName = "outExtra",
 		name = "Out of materials",
-		description = "Shown when you run out of materials. {item} = what you're making, {made} = sets made, {left} = sets left",
+		description = "Extra text added after \"6/10\". You can use {item}, {made} and {left}",
 		position = 3,
 		section = messagesSection
 	)
-	default String outMessage()
+	default String outExtra()
 	{
-		return Messages.OUT;
-	}
-
-	@ConfigItem(
-		keyName = RESET_KEY,
-		name = "Reset messages",
-		description = "Turn on to put all four messages back to their default text. It turns itself off again",
-		position = 4,
-		section = messagesSection
-	)
-	default boolean resetMessages()
-	{
-		return false;
+		return "";
 	}
 }
