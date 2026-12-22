@@ -47,41 +47,30 @@ class FletchingSetCounterOverlay extends Overlay
 		int made = tracker.getMade();
 
 		Color fill;
-		String text;
+		String template;
 		boolean prompt = false;
 		switch (state)
 		{
 			case DONE:
 				fill = config.readyColor();
-				text = Messages.fill(config.doneMessage(), tracker.getItemName(), made, tracker.getSetsLeft());
-				if (text.isEmpty())
-				{
-					text = Messages.fill(Messages.DONE, tracker.getItemName(), made, tracker.getSetsLeft());
-				}
+				template = config.doneMessage();
 				prompt = true;
 				break;
 			case STOPPED:
 				fill = STOPPED;
-				text = "Stopped at " + made + "/10 - Start again!";
+				template = config.stoppedMessage();
 				prompt = true;
 				break;
 			case OUT_OF_MATERIALS:
 				fill = OUT;
-				text = made + "/10 - Out of materials";
+				template = config.outMessage();
 				break;
 			default:
 				fill = config.progressColor();
-				text = made + "/10";
-				if (config.showItemName())
-				{
-					text = tracker.getItemName() + " " + text;
-				}
-				if (config.showSetsLeft())
-				{
-					text += "  (" + tracker.getSetsLeft() + " sets left)";
-				}
+				template = config.progressMessage();
 				break;
 		}
+		String text = Messages.fill(template, tracker.getItemName(), made, tracker.getSetsLeft());
 
 		graphics.setColor(TRACK);
 		graphics.fillRect(0, 0, width, height);
@@ -102,6 +91,11 @@ class FletchingSetCounterOverlay extends Overlay
 			}
 		}
 		graphics.drawRect(0, 0, width - 1, height - 1);
+
+		if (text.isEmpty())
+		{
+			return new Dimension(width, height);
+		}
 
 		graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		float size = Math.max(12f, height * 0.62f);
