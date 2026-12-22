@@ -67,7 +67,7 @@ class FletchingSetCounterOverlay extends Overlay
 				break;
 			default:
 				fill = config.progressColor();
-				template = config.progressMessage();
+				template = Messages.strip(config.progressMessage(), config.showItemName(), config.showSetsLeft());
 				break;
 		}
 		String text = Messages.fill(template, tracker.getItemName(), made, tracker.getSetsLeft());
