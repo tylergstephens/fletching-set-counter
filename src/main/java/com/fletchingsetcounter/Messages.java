@@ -1,9 +1,12 @@
 package com.fletchingsetcounter;
 
-/** Default text and placeholder filling for the custom done message. */
+/** Default text and placeholder filling for the custom messages. */
 final class Messages
 {
+	static final String PROGRESS = "{item} {made}/10  ({left} sets left)";
 	static final String DONE = "10/10 - Make 10 more!";
+	static final String STOPPED = "Stopped at {made}/10 - Start again!";
+	static final String OUT = "{made}/10 - Out of materials";
 
 	private Messages()
 	{
