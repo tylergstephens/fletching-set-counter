@@ -12,6 +12,28 @@ final class Messages
 	{
 	}
 
+	/**
+	 * Removes the item name and/or sets-left parts from a message when their
+	 * switches are off. The default "({left} sets left)" chunk is removed whole.
+	 */
+	static String strip(String template, boolean showItem, boolean showLeft)
+	{
+		if (template == null)
+		{
+			return "";
+		}
+		String result = template;
+		if (!showItem)
+		{
+			result = result.replace("{item}", "");
+		}
+		if (!showLeft)
+		{
+			result = result.replace("({left} sets left)", "").replace("{left}", "");
+		}
+		return result.trim();
+	}
+
 	/** Fills in {item}, {made} and {left}. Other text is shown as typed. */
 	static String fill(String template, String item, int made, int left)
 	{
