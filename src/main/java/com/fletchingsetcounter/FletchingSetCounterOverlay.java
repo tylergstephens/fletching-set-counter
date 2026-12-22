@@ -13,10 +13,7 @@ import net.runelite.client.ui.overlay.OverlayPosition;
 
 class FletchingSetCounterOverlay extends Overlay
 {
-	private static final Color TRACK = new Color(20, 20, 20, 190);
 	private static final Color DIVIDER = new Color(0, 0, 0, 140);
-	private static final Color STOPPED = new Color(190, 110, 20, 240);
-	private static final Color OUT = new Color(90, 90, 90, 230);
 	private static final int FLASH_MILLIS = 500;
 
 	private final FletchingSetCounterPlugin plugin;
@@ -46,33 +43,34 @@ class FletchingSetCounterOverlay extends Overlay
 		int height = config.barHeight();
 		int made = tracker.getMade();
 
+		String item = tracker.getItemName();
+		int left = tracker.getSetsLeft();
 		Color fill;
-		String template;
+		String text;
 		boolean prompt = false;
 		switch (state)
 		{
 			case DONE:
 				fill = config.readyColor();
-				template = config.doneMessage();
+				text = Messages.build(Messages.DONE, config.doneExtra(), item, made, left);
 				prompt = true;
 				break;
 			case STOPPED:
-				fill = STOPPED;
-				template = config.stoppedMessage();
+				fill = config.stoppedColor();
+				text = Messages.build(Messages.STOPPED, config.stoppedExtra(), item, made, left);
 				prompt = true;
 				break;
 			case OUT_OF_MATERIALS:
-				fill = OUT;
-				template = config.outMessage();
+				fill = config.outColor();
+				text = Messages.build(Messages.OUT, config.outExtra(), item, made, left);
 				break;
 			default:
 				fill = config.progressColor();
-				template = Messages.strip(config.progressMessage(), config.showItemName(), config.showSetsLeft());
+				text = Messages.progress(config.progressExtra(), item, made, left, config.showItemName(), config.showSetsLeft());
 				break;
 		}
-		String text = Messages.fill(template, tracker.getItemName(), made, tracker.getSetsLeft());
 
-		graphics.setColor(TRACK);
+		graphics.setColor(config.backgroundColor());
 		graphics.fillRect(0, 0, width, height);
 
 		// Prompts fill the whole bar so they stand out; progress fills one segment per set
@@ -92,11 +90,6 @@ class FletchingSetCounterOverlay extends Overlay
 		}
 		graphics.drawRect(0, 0, width - 1, height - 1);
 
-		if (text.isEmpty())
-		{
-			return new Dimension(width, height);
-		}
-
 		graphics.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 		float size = Math.max(12f, height * 0.62f);
 		Font font = FontManager.getRunescapeBoldFont().deriveFont(size);
@@ -113,7 +106,7 @@ class FletchingSetCounterOverlay extends Overlay
 		int y = (height - fm.getHeight()) / 2 + fm.getAscent();
 		graphics.setColor(Color.BLACK);
 		graphics.drawString(text, x + 1, y + 1);
-		graphics.setColor(Color.WHITE);
+		graphics.setColor(config.textColor());
 		graphics.drawString(text, x, y);
 
 		return new Dimension(width, height);
