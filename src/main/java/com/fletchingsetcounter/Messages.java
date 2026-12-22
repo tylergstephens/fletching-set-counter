@@ -1,37 +1,47 @@
 package com.fletchingsetcounter;
 
-/** Default text and placeholder filling for the custom messages. */
+/** Built-in message text, plus the player's extra text added to the end. */
 final class Messages
 {
-	static final String PROGRESS = "{item} {made}/10  ({left} sets left)";
-	static final String DONE = "10/10 - Make 10 more!";
-	static final String STOPPED = "Stopped at {made}/10 - Start again!";
-	static final String OUT = "{made}/10 - Out of materials";
+	static final String PROGRESS = "{made}/10";
+	static final String DONE = "10/10";
+	static final String STOPPED = "Stopped at {made}/10";
+	static final String OUT = "{made}/10";
 
 	private Messages()
 	{
 	}
 
-	/**
-	 * Removes the item name and/or sets-left parts from a message when their
-	 * switches are off. The default "({left} sets left)" chunk is removed whole.
-	 */
-	static String strip(String template, boolean showItem, boolean showLeft)
+	/** A built-in message with the player's extra text added to the end. */
+	static String build(String base, String extra, String item, int made, int left)
 	{
-		if (template == null)
+		String text = fill(base, item, made, left);
+		String more = fill(extra, item, made, left);
+		return more.isEmpty() ? text : text + " " + more;
+	}
+
+	/**
+	 * The text shown while making ammo: the item name in front and the sets left
+	 * after when those switches are on, then the player's extra text.
+	 */
+	static String progress(String extra, String item, int made, int left, boolean showItem, boolean showLeft)
+	{
+		StringBuilder text = new StringBuilder();
+		if (showItem)
 		{
-			return "";
+			text.append(item).append(' ');
 		}
-		String result = template;
-		if (!showItem)
+		text.append(fill(PROGRESS, item, made, left));
+		if (showLeft)
 		{
-			result = result.replace("{item}", "");
+			text.append("  (").append(left).append(" sets left)");
 		}
-		if (!showLeft)
+		String more = fill(extra, item, made, left);
+		if (!more.isEmpty())
 		{
-			result = result.replace("({left} sets left)", "").replace("{left}", "");
+			text.append(' ').append(more);
 		}
-		return result.trim();
+		return text.toString().trim();
 	}
 
 	/** Fills in {item}, {made} and {left}. Other text is shown as typed. */
